@@ -1,0 +1,53 @@
+/* base overrides */
+.card-img-top {
+  object-fit: cover;
+}
+
+/* card specifics */
+.food-card {
+  border-radius: 12px;
+  overflow: hidden;
+  background: white;
+  box-shadow: 0 6px 18px rgba(15,23,42,0.06);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.food-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 30px rgba(15,23,42,0.12);
+}
+
+/* image height */
+.food-card .img {
+  height: 160px;
+  width: 100%;
+  object-fit: cover;
+}
+
+/* small badge */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  background: rgba(15,23,42,0.03);
+  color: #0f172a;
+}
+
+/* modal tweaks (app injected modal uses tailwind classes, but keep some defaults) */
+.modal-body img {
+  border-radius: 8px;
+  max-height: 300px;
+  object-fit: cover;
+}
+
+/* favorite button style tweak persistence */
+.fav-saved {
+  color: #e11d48 !important;
+}
+
+/* small responsive tweak so grid has good spacing at small widths */
+@media (max-width: 640px) {
+  .food-card .img { height: 180px; }
+}

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>FoodFinder — Swiggy-style</title>
+
+  <!-- Tailwind CDN for quick styling -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+
+  <!-- Top bar -->
+  <header class="bg-white shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <div class="flex items-center gap-3">
+          <div class="logo inline-flex items-center gap-2">
+            <div class="h-10 w-10 rounded-md bg-orange-500 flex items-center justify-center text-white font-bold text-lg">FF</div>
+            <div class="text-lg font-semibold">FoodFinder</div>
+          </div>
+          <div class="hidden md:flex items-center bg-slate-100 rounded-lg px-3 py-2 gap-2 ml-4">
+            <svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 10a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            <input id="searchInput" class="bg-transparent outline-none w-80 text-sm" placeholder="Search dishes, restaurants or cuisines (eg. chicken, cake)"/>
+            <button id="searchBtn" class="ml-2 bg-orange-500 text-white px-3 py-1.5 rounded-md text-sm hover:brightness-95">Search</button>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <button id="viewAllBtn" class="hidden md:inline-flex items-center gap-2 border border-slate-200 px-3 py-1.5 rounded-md text-sm bg-white">All</button>
+          <button id="viewFavBtn" class="inline-flex items-center gap-2 border border-rose-200 text-rose-600 px-3 py-1.5 rounded-md text-sm bg-white">Favorites</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Filters band -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6">
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+      <div class="flex items-center gap-3 flex-wrap">
+        <button id="randomBtn" class="text-sm bg-white border px-3 py-2 rounded-md">Random Dish</button>
+
+        <select id="areaSelect" class="text-sm rounded-md border px-2 py-2 bg-white">
+          <option value="">All Areas</option>
+        </select>
+
+        <select id="categorySelect" class="text-sm rounded-md border px-2 py-2 bg-white">
+          <option value="">All Categories</option>
+        </select>
+
+        <div id="chipContainer" class="flex gap-2 flex-wrap"></div>
+      </div>
+
+      <div class="text-sm text-slate-500">API: TheMealDB • Demo UI</div>
+    </div>
+  </div>
+
+  <!-- Results grid -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6">
+    <div id="results" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+  </main>
+
+  <!-- app js -->
+  <script src="app.js"></script>
+</body>
+</html>
